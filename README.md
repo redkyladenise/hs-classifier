@@ -15,12 +15,14 @@ A web-based assistant that suggests Philippine customs codes (AHTN) from a produ
 ## Screenshots
 
 **Single Classification**
-*The Classifier page shows the hierarchical code tree, confidence badges, and historical reference data.*
 <img src="docs/images/single_classification.jpeg" width="500">
 
+*The Classifier page shows the hierarchical code tree, confidence badges, and historical reference data.*
+
 **Batch Upload**
-*The Batch tab processes multiple descriptions and provides a summary dashboard and downloadable CSV.*
 <img src="docs/images/batch_classification.jpeg" width="500">
+
+*The Batch tab processes multiple descriptions and provides a summary dashboard and downloadable CSV.*
 
 
 ## How It Works
