@@ -15,19 +15,19 @@ A web-based assistant that suggests Philippine customs codes (AHTN) from a produ
 ## Screenshots
 
 **Single Classification**
-![Single Classification](docs/images/single_classification.jpeg)
+<img src="docs/images/single_classification.jpeg" width="600">
 *The Classifier page shows the hierarchical code tree, confidence badges, and historical reference data.*
 
 **Batch Upload**
-![Batch Classification](docs/images/batch_classification.jpeg)
+<img src="docs/images/batch_classification.jpeg" width="600">
 *The Batch tab processes multiple descriptions and provides a summary dashboard and downloadable CSV.*
 
 **About Page**
-![About Page](docs/images/about.jpeg)
+<img src="docs/images/about.jpeg" width="600">
 *The About page explains the model architecture, system scope, and data limitations.*
 
 **User Guide**
-![User Guide](docs/images/user_guide.jpeg)
+<img src="docs/images/user_guide.jpeg" width="600">
 *The Guide page provides instructions on how to read the results and write better product descriptions.*
 
 ## How It Works
@@ -39,6 +39,8 @@ The system uses a **Hierarchical Local-Classifier-Per-Parent-Node** approach:
 5.  **Historical Retrieval:** A TF-IDF cosine similarity search looks at ~367,000 past declarations to find similar descriptions and show how they were coded.
 
 ## Project Structure
+
+```text
 hs-classifier/
 ├── app/               # Flask website (routes, templates, static files)
 │   ├── templates/
