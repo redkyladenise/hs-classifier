@@ -26,6 +26,11 @@ This report details the comprehensive evaluation of the hierarchical HS code cla
   - **Y1 (2024):** Majority Rate: 4.42% | Lift vs Majority: +32.16% *(36.6 - 4.42)*
   - **Y2 (2025):** Majority Rate: 4.20% | Lift vs Majority: +31.60%
 
+- **Efficiency:**
+  - **Total Execution Time:** 84.88 seconds
+  - **Inference Latency:** 1697.51 ms per description
+  - **Operational Throughput:** 0.59 descriptions per second
+  
 ## 3. Reading Guide
 - **Unseen:** A holdout test set drawn from the exact same timeframe as the training data (2023-2024).
 - **Y1 (2024) & Y2 (2025):** Future temporal sets used to measure concept drift.

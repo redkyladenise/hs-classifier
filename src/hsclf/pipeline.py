@@ -156,7 +156,44 @@ class HSPipeline:
                 retrieval_results[new_key] = value.to_dict(orient="records")
                 if new_key != key:
                     del retrieval_results[key]
+
+        display_level = self.params.get('retrieval', {}).get('display_level', 8)
+        
+        if display_level < 8 and 'distribution' in retrieval_results:
+            grouped_dist = {}
+            for item in retrieval_results['distribution']:
+                code = item['code']
+                if code == "Other":
+                    grouped_code = "Other"
+                else:
+                    grouped_code = code[:display_level]
+                
+                if grouped_code not in grouped_dist:
+                    grouped_dist[grouped_code] = {
+                        "code": grouped_code,
+                        "declaration_count": 0.0,
+                        "share": 0.0
+                    }
+                
+                grouped_dist[grouped_code]["declaration_count"] += item.get('declaration_count', 0.0)
+                grouped_dist[grouped_code]["share"] += item.get('share', 0.0)
+                
+            new_dist = list(grouped_dist.values())
+            new_dist.sort(key=lambda x: x['share'], reverse=True)
             
+            # Cap at Top 3 + "Other"
+            final_dist = new_dist[:3]
+            if len(new_dist) > 3:
+                other_share = sum(x['share'] for x in new_dist[3:])
+                other_count = sum(x['declaration_count'] for x in new_dist[3:])
+                final_dist.append({
+                    "code": "Other",
+                    "declaration_count": other_count,
+                    "share": other_share
+                })
+                
+            retrieval_results['distribution'] = final_dist
+
         return {
             "status": "success",
             "raw_text": raw_text,

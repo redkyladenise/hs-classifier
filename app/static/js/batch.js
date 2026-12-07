@@ -66,17 +66,43 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // Find description column (case-insensitive)
-            const headers = rows[0].map(h => h.toLowerCase());
-            let descIndex = headers.indexOf("description");
-            
-            if (descIndex === -1) {
-                descIndex = 0; // Fallback to first column
+            // --- NEW: Smart Header Scan (Look in the first 10 rows) ---
+            let headerRowIndex = -1;
+            let descIndex = -1;
+            const scanLimit = Math.min(10, rows.length);
+
+            for (let i = 0; i < scanLimit; i++) {
+                const rowHeaders = rows[i].map(h => h.toLowerCase().trim());
+                
+                // 1. Look for exact "description"
+                let foundIdx = rowHeaders.indexOf("description");
+                
+                // 2. Look for partial matches like "goods_description"
+                if (foundIdx === -1) {
+                    foundIdx = rowHeaders.findIndex(h => h.includes("description"));
+                }
+                
+                // 3. If we found a valid header, save the row index and column index
+                if (foundIdx !== -1) {
+                    headerRowIndex = i;
+                    descIndex = foundIdx;
+                    break;
+                }
             }
 
-            // Extract descriptions (skipping header)
-            const descriptions = rows.slice(1).map(r => r[descIndex] || "");
+            if (headerRowIndex === -1) {
+                alert("Invalid CSV format. The file must contain a column named 'description' or 'goods_description'. Please check your file and try again.");
+                fileInput.value = "";
+                return;
+            }
+            // Extract descriptions (start AFTER the header row)
+            const descriptions = rows.slice(headerRowIndex + 1).map(r => r[descIndex] || "");
             
+            if (descriptions.length === 0) {
+                alert("No data rows found below the header.");
+                return;
+            }
+
             if (descriptions.length > 200) {
                 alert(`Maximum 200 rows allowed. Your file has ${descriptions.length}.`);
                 fileInput.value = "";
@@ -176,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ).length;
 
         const needVerify = inScopeData.filter(d => d.data.verification_required).length;
-        const flaggedVague = inScopeData.filter(d => d.data.retrieval && d.data.retrieval.is_vague).length;
+        const flaggedVague = inScopeData.filter(d => d.data.retrieval && d.data.retrieval.is_short_text).length;
 
         let low2 = 0, low4 = 0, low6 = 0, low8 = 0;
         inScopeData.forEach(d => {
@@ -262,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const d = item.data;
                 const code = d.predicted_code;
                 const b = d.bands_out;
-                const isVague = d.retrieval && d.retrieval.is_vague;
+                const isVague = d.retrieval && d.retrieval.is_short_text;
                 
                 tr.innerHTML = `
                     <td class="align-middle text-muted ps-2">${item.row}</td>
@@ -406,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     row.push("");
                 }
                 
-                row.push(ret.is_vague ? "yes" : "no"); // vagueness_flag
+                row.push(ret.is_short_text ? "yes" : "no"); // vagueness_flag
                 
                 // Retrieval info
                 if (ret.available === false || ret.no_close_match === true || !ret.distribution || ret.distribution.length === 0) {

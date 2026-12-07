@@ -135,14 +135,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     bannerSub = parts.slice(1).join(":").trim();
                 }
 
-// 1. Inline Vagueness Flag (Now a readable badge with SVG)
+                // 1. Inline Vagueness Flag (Now depends on is_short_text)
                 let vaguenessHtml = "";
-                if (retrieval && retrieval.is_vague) {
+                if (retrieval && retrieval.is_short_text) {
                     vaguenessHtml = `
                         <span class="badge-custom badge-medium has-tooltip ms-2"
                             style="font-size: 0.65rem; padding: 0.25rem 0.5rem; vertical-align: middle; font-style: normal;">
                             ${iconWarn} Vague
-                            <span class="tooltip-bubble">Uses generic words. Add details like material, function, or size to improve statistical accuracy.</span>
+                            <span class="tooltip-bubble">Vague Description. Please add the material, function, or specifications.</span>
                         </span>
                     `;
                 }
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="d-flex align-items-center justify-content-center text-muted small mt-4">
                             <span class="has-tooltip me-2" style="color: #6c757d;">
                                 ${iconInfo}
-                                <span class="tooltip-bubble">Alternative codes identified by the model based on similar historical phrasing.</span>
+                                <span class="tooltip-bubble">Alternative codes identified by the model.</span>
                             </span>
                             <span class="fw-bold me-2">Other Candidates:</span> ${uniqueAlts.join(", ")}
                         </div>

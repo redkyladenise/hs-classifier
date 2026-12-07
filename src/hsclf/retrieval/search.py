@@ -150,6 +150,8 @@ class RetrievalEngine:
             result_dict.get('no_close_match', False)
         )
         
+        # ADD THIS LINE: Pass the specific short text flag to the UI
+        result_dict['is_short_text'] = is_short_text 
         result_dict['examples'] = examples
         return result_dict
 
@@ -213,7 +215,12 @@ class RetrievalEngine:
         return {
             "neighbors_df": pd.DataFrame(), "distribution": pd.DataFrame(), "invalid_dropped": 0, 
             "total_declarations": 0, "total_descriptions": 0,
-            "max_similarity": 0.0, "no_close_match": True, "split_notice": False, "examples": []
+            "max_similarity": 0.0, "no_close_match": True, "split_notice": False, "examples": [],
+            
+            # ADD THESE SO THE UI DOESN'T CRASH:
+            "is_vague": True,  # Always true because no_close_match is true
+            "is_vague_distribution": False, 
+            "is_short_text": False 
         }
 
     def batch_search(self, df, text_col='desc_norm', chapter_col='routed_chapters', 
