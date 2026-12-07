@@ -15,20 +15,15 @@ A web-based assistant that suggests Philippine customs codes (AHTN) from a produ
 ## Screenshots
 
 **Single Classification**
-<img src="docs/images/single_classification.jpeg" width="600">
+<img src="docs/images/single_classification.jpeg" width="500">
+
 *The Classifier page shows the hierarchical code tree, confidence badges, and historical reference data.*
 
 **Batch Upload**
-<img src="docs/images/batch_classification.jpeg" width="600">
+<img src="docs/images/batch_classification.jpeg" width="500">
+
 *The Batch tab processes multiple descriptions and provides a summary dashboard and downloadable CSV.*
 
-**About Page**
-<img src="docs/images/about.jpeg" width="600">
-*The About page explains the model architecture, system scope, and data limitations.*
-
-**User Guide**
-<img src="docs/images/user_guide.jpeg" width="600">
-*The Guide page provides instructions on how to read the results and write better product descriptions.*
 
 ## How It Works
 The system uses a **Hierarchical Local-Classifier-Per-Parent-Node** approach:
@@ -56,6 +51,7 @@ hs-classifier/
 ├── requirements.txt
 └── README.md
 *(Note: The large raw dataset and trained model files are not included in this repository due to size limits.)*
+```
 
 ## Tech Stack
 *   **Machine Learning:** Python, scikit-learn (Logistic Regression), DuckDB, pandas.
